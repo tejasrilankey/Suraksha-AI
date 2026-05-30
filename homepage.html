@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Suraksha AI</title>
+<meta charset="UTF-8">
+  
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(135deg, #e8d5f7, #d3b3ff);
+      text-align: center;
+    }
+
+    /* TOP SECTION */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      color: #6a1b9a;
+      font-size: 40px;
+    }
+
+    .quote {
+      font-style: italic;
+      color: #444;
+      margin-top: 10px;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 60px 20px;
+    }
+
+    .card {
+      background: #f6ecff;
+      margin: 20px auto;
+      padding: 20px;
+      width: 80%;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    /* FEATURE ROW */
+    .feature-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      padding: 15px 20px;
+      margin: 15px 0;
+      border-radius: 12px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+    }
+
+    .feature-row h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #6a1b9a;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 20px;
+      border: none;
+      background: linear-gradient(to right, #8e24aa, #d81b60);
+      color: white;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      .card {
+        width: 90%;
+      }
+
+      .feature-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- TOP SECTION -->
+<div class="hero">
+  <h1>🚨 Suraksha AI</h1>
+  <p class="quote">"Protection that thinks before danger strikes."</p>
+
+  <a href="#features">
+    <button class="btn">Explore Features ↓</button>
+  </a>
+</div>
+
+<!-- FEATURES -->
+<div class="section" id="features">
+  <div class="card">
+
+    <h2>✨ Features</h2>
+
+    <div class="feature-row">
+      <h3>🔍 Automatic Danger Detection</h3>
+      <button class="btn" onclick="openDangerPage()">Open</button>
+    </div>
+
+    <div class="feature-row">
+      <h3>🗺️ Safe Route Recommendation</h3>
+      <button class="btn" onclick="openRoutePage()">Open</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- SAFETY MEASURES -->
+<div class="section">
+  <div class="card">
+
+    <h2>🛡️ Safety Measures</h2>
+
+    <p>✔ Always share your location with trusted contacts</p>
+    <p>✔ Avoid isolated areas at night</p>
+    <p>✔ Keep emergency numbers ready</p>
+    <p>✔ Stay alert in unfamiliar places</p>
+
+  </div>
+</div>
+
+<script>
+function openDangerPage() {
+  window.location.href = "Automatic Danger Detection.html";
+}
+
+function openRoutePage() {
+  window.location.href = "route recommendation.html";
+}
+</script>
+
+<!-- SERVICE WORKER -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js')
+    .then(() => {
+      console.log('Service Worker Registered');
+    })
+    .catch(error => {
+      console.log('Service Worker Error:', error);
+    });
+}
+</script>
+
+</body>
+</html>

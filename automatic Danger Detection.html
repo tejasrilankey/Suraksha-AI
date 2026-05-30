@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Suraksha AI - Automatic Danger Detection</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#e8d5f7,#d3b3ff);
+    text-align:center;
+}
+
+.section{
+    padding:50px 20px;
+}
+
+.card{
+    width:80%;
+    max-width:700px;
+    margin:auto;
+    background:#f6ecff;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#6a1b9a;
+}
+
+.btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(to right,#8e24aa,#d81b60);
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    margin-top:15px;
+}
+
+.status-box{
+    background:white;
+    margin-top:15px;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.05);
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="section">
+<div class="card">
+
+<h1>🔍 Automatic Danger Detection</h1>
+
+<p>
+Enable microphone and motion permissions to allow
+Suraksha AI to monitor possible danger situations.
+</p>
+
+<button class="btn" onclick="startDetection()">
+Enable Detection
+</button>
+
+<div class="status-box" id="status">
+🔴 Detection Off
+</div>
+
+<div class="status-box" id="soundLevel">
+🔊 Sound Level : 0
+</div>
+
+<div class="status-box" id="movementLevel">
+📳 Movement Level : 0
+</div>
+
+<div class="status-box" id="score">
+⚠️ Danger Score : 0
+</div>
+
+<div class="status-box" id="activity">
+Waiting for Detection...
+</div>
+
+</div>
+</div>
+
+<script>
+
+let dangerScore = 0;
+let analyser;
+
+async function startDetection(){
+
+document.getElementById("status").innerHTML =
+"🟢 Detection Active";
+
+startMicrophone();
+startMotion();
+
+}
+
+async function startMicrophone(){
+
+try{
+
+const stream =
+await navigator.mediaDevices.getUserMedia({
+audio:true
+});
+
+const audioContext =
+new AudioContext();
+
+const source =
+audioContext.createMediaStreamSource(stream);
+
+analyser =
+audioContext.createAnalyser();
+
+source.connect(analyser);
+
+analyser.fftSize = 256;
+
+const dataArray =
+new Uint8Array(analyser.frequencyBinCount);
+
+setInterval(()=>{
+
+analyser.getByteFrequencyData(dataArray);
+
+let volume =
+dataArray.reduce((a,b)=>a+b,0) /
+dataArray.length;
+
+document.getElementById("soundLevel").innerHTML =
+"🔊 Sound Level : " + Math.round(volume);
+
+if(volume > 90){
+
+dangerScore += 25;
+
+document.getElementById("activity").innerHTML =
+"🔊 Loud Sound Detected";
+
+updateScore();
+
+}
+
+},1000);
+
+}
+catch(error){
+
+alert("Microphone Permission Denied");
+
+}
+
+}
+
+async function startMotion(){
+
+try{
+
+if(
+typeof DeviceMotionEvent !== "undefined" &&
+typeof DeviceMotionEvent.requestPermission === "function"
+){
+
+const permission =
+await DeviceMotionEvent.requestPermission();
+
+if(permission !== "granted"){
+return;
+}
+
+}
+
+window.addEventListener(
+"devicemotion",
+detectMotion
+);
+
+}
+catch(error){
+console.log(error);
+}
+
+}
+
+function detectMotion(event){
+
+let x =
+event.accelerationIncludingGravity.x || 0;
+
+let y =
+event.accelerationIncludingGravity.y || 0;
+
+let z =
+event.accelerationIncludingGravity.z || 0;
+
+let movement =
+Math.sqrt(x*x + y*y + z*z);
+
+document.getElementById("movementLevel").innerHTML =
+"📳 Movement Level : " +
+movement.toFixed(2);
+
+if(movement > 25){
+
+dangerScore += 20;
+
+document.getElementById("activity").innerHTML =
+"📳 Abnormal Movement Detected";
+
+updateScore();
+
+}
+
+}
+
+function updateScore(){
+
+document.getElementById("score").innerHTML =
+"⚠️ Danger Score : " + dangerScore;
+
+if(dangerScore < 30){
+
+document.getElementById("status").innerHTML =
+"🟢 Safe";
+
+}
+
+else if(dangerScore < 70){
+
+document.getElementById("status").innerHTML =
+"🟡 Suspicious Activity";
+
+}
+
+else{
+
+document.getElementById("status").innerHTML =
+"🔴 Danger Detected";
+
+document.getElementById("activity").innerHTML =
+"🚨 Emergency Triggered";
+
+alert("🚨 Possible Emergency Detected!");
+
+dangerScore = 0;
+
+document.getElementById("score").innerHTML =
+"⚠️ Danger Score : 0";
+
+}
+
+}
+
+</script>
+<!-- Register Service Worker -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(() => console.log('Service Worker Registered'))
+      .catch(err => console.log(err));
+  });
+}
+</script>
+</body>
+</html>
